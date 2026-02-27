@@ -7,12 +7,23 @@ llm = Llama(
     verbose=False  # ログ出力を抑制して結果を見やすくする
 )
 
-# 2. 推論の実行
-response = llm.create_chat_completion(
-    messages=[
-        {"role": "user", "content": "自己紹介をお願いします。"}
-    ]
-)
+# テスト用の質問
+contents = [
+    "自己紹介をお願いします。",
+    "バグが直りません。どうすればいいですか？",
+    "レビューをお願いします。"
+]
 
-# 3. 結果の表示
-print(response['choices'][0]['message']['content'])
+# 2. 推論の実行
+for i, content in enumerate(contents, 1):
+    # 質問を表示
+    print(f"\n=== 質問 {i}: {content} ===")
+    
+    response = llm.create_chat_completion(
+        messages=[
+            {"role": "user", "content": content}
+        ]
+    )
+    
+    answer = response['choices'][0]['message']['content']
+    print(answer)
